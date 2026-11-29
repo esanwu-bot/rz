@@ -1,0 +1,37 @@
+来源：2026-11-29 执行 M3 并发/授权测试时的终端输出（本轮未重跑）
+脚本：docs/evidence/M3-TEST-07_原始脚本.js
+说明：本文件由终端输出回填，保留原始 PASS/FAIL 行与版本/附件查询结果。
+
+PASS  首次提交复用 v1  versionNo=1
+PASS  提交后版本数=1  count=1
+PASS  教师退回 v1  code=0
+PASS  v1 退回状态=4  status=4
+并发重交响应: [{"http":200,"code":0,"msg":"已提交，等待批阅"},{"http":422,"code":422,"msg":"报告正在批阅中，不能重复提交"}]
+PASS  并发重交只产生一个成功版本或串行成功  ok=1 fail=1
+id	version_no	parent_version_id	status	content
+13	1	NULL	4	<h3>一、原始版本内容</h3><p>原始版本正文，用于验
+14	2	13	1	<h3>一、修订版本内容 A</h3><p>修订版本 A 正
+master: current_version_id	version_count	status
+14	2	1
+PASS  无重复 version_no  duplicate=0
+PASS  版本数=2（若串行则可能为3）  versions=2
+PASS  v2 parent_version_id=v1  parent=13 v1=13
+PASS  主表 version_count 与版本数一致  version_count=2 versions=2
+PASS  主表 current_version_id 指向最新版本  current=14
+PASS  v1 正文未被覆盖  v1含原始标记
+PASS  v2 正文为修订内容  v2含修订标记
+附件: version_id	file_name
+13	m3_v1_原始数据.pdf
+14	m3_v2_修订数据.pdf
+PASS  v1 附件为原始文件  v1附件存在
+PASS  v2 附件为修订文件  v2附件存在
+PASS  其他学生不能查看该报告  code=404
+PASS  未绑定课程教师不能查看  code=403
+PASS  绑定课程教师可查看  code=0
+PASS  管理员可查看  code=0
+附件静态访问: HTTP 200 application/pdf
+PASS  附件静态路径是否公开可读（记录风险）  HTTP 200 => 公开可读
+PASS  当前版本批阅通过  code=0
+PASS  主表状态=已批阅  status=3
+PASS  当前版本状态=已通过  status=3
+=== RESULT pass=22 fail=0（测试报告/绑定/附件已清理）===
